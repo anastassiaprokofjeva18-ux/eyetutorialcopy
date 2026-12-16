@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Eye → Space</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: #0f0;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    pre {
+      font-size: 14px;
+      line-height: 1.1;
+      text-align: center;
+      white-space: pre;
+      user-select: none;
+    }
+    h1 {
+      color: #fff;
+      font-family: sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Eye → Space 👁️</h1>
+  <pre id="stage"></pre>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const width = 80;
+    const height = 24;
+    let t = 0;
+
+    function render() {
+      let frame = '';
+
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const cx = (x - width / 2) / (width / 2);
+          const cy = (y - height / 2) / (height / 2);
+
+          // Silmän muoto + tähtikenttä
+          const r = Math.sqrt(cx * cx * 2 + cy * cy * 4);
+          const blink = Math.sin(t * 0.8) > 0.85 ? 0.1 : 1; // silmänräpäys
+          const eye = Math.abs(r - 0.6 / blink);
+
+          let ch = ' ';
+          if (eye < 0.12) ch = '@';
+          else if (eye < 0.25) ch = '#';
+          else if (eye < 0.4) ch = '.';
+          else {
+            // Tähtikenttä taustalla
+            const star = Math.sin(x * 12.9898 + y * 78.233 + t) * 43758.5453;
+            if (star - Math.floor(star) > 0.985) ch = '*';
+          }
+          frame += ch;
+        }
+        frame += '\n';
+      }
+
+      stage.textContent = frame;
+      t += 0.08;
+      requestAnimationFrame(render);
+    }
+
+    render();
+  </script>
+</body>
+</html>
